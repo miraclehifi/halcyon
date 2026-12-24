@@ -33,6 +33,8 @@ const FRAME_MAX = 50;
 let frame = 0;
 /** 脚本最近一次写入后的滚动位置。 */
 let written = 0;
+/** 同一次写入取整前的位置；浏览器会把滚动位置对齐到物理像素。 */
+let exact = 0;
 /** 滑行的目标位置；没有滑行时为 null。 */
 let glideTarget: number | null = null;
 
@@ -65,6 +67,7 @@ function animate(step: (elapsed: number) => boolean): void {
 function jumpTo(left: number): void {
   window.scrollTo({ left, behavior: 'instant' });
   written = window.scrollX;
+  exact = left;
   renderScrollView();
 }
 
@@ -97,8 +100,14 @@ function glideTo(left: number): void {
   glideTarget = target;
 }
 
-/** 连续操作时从滑行目标继续累加，而不是从途中的位置。 */
-const destination = () => glideTarget ?? window.scrollX;
+/**
+ * 连续操作时从滑行目标继续累加，而不是从途中的位置。
+ * 滑行结束后从取整前的位置累加，否则缓慢滚动的零头会被逐次丢掉。
+ */
+function destination(): number {
+  if (glideTarget !== null) return glideTarget;
+  return Math.abs(window.scrollX - exact) < 1 ? exact : window.scrollX;
+}
 
 function initKeyboard(): void {
   window.addEventListener('keydown', (event) => {

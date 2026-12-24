@@ -92,6 +92,17 @@ test('B03 小于一像素的滚动量能够累积，斜向滑动取主方向', a
   await expect.poll(() => scrollLeft(page)).toBe(780);
 });
 
+test('B03 缓慢滚动时每次不足一像素也能前进', async ({ page }) => {
+  await page.evaluate(async () => {
+    for (let i = 0; i < 40; i++) {
+      document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 0.3, cancelable: true }));
+      // 等这次滑行结束，再发下一次
+      for (let n = 0; n < 3; n++) await new Promise(requestAnimationFrame);
+    }
+  });
+  await expect.poll(() => scrollLeft(page)).toBe(12);
+});
+
 test('B04 拖拽滚动，松手后有惯性且不触发点击', async ({ page }) => {
   await page.locator('#paint').evaluate((el) => window.scrollTo(el.getBoundingClientRect().left, 0));
   const start = await scrollLeft(page);
