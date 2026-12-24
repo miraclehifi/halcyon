@@ -1,0 +1,26 @@
+---
+import facebook from '../assets/icons/facebook-f.svg?raw';
+import instagram from '../assets/icons/instagram.svg?raw';
+import medium from '../assets/icons/medium-m.svg?raw';
+import snapchat from '../assets/icons/snapchat-ghost.svg?raw';
+import twitter from '../assets/icons/twitter.svg?raw';
+
+const links = [
+  { icon: twitter, href: '#meet', label: 'Halcyon' },
+  { icon: facebook, href: 'user.html', label: '个人页' },
+  { icon: snapchat, href: '#music', label: 'Some Cloud Music' },
+  { icon: instagram, href: '#paint', label: '绘画作品墙' },
+  { icon: medium, href: '#photograph', label: '摄影作品墙' },
+];
+---
+
+<ul class="site-links">
+  {
+    links.map(({ icon, href, label }) => (
+      <li>
+        <span class="badge" aria-hidden="true" set:html={icon} />
+        <a href={href}>{label}</a>
+      </li>
+    ))
+  }
+</ul>

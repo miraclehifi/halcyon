@@ -1,0 +1,65 @@
+---
+import '../styles/user.css';
+import { Image } from 'astro:assets';
+import folder from '../assets/icons/folder.svg?raw';
+import home from '../assets/icons/home.svg?raw';
+import portrait from '../assets/works/me.jpg';
+import { works } from '../data/works';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="User" description="Halcyon 的个人页与作品。">
+  <div id="wrapper">
+    <nav id="nav" aria-label="面板">
+      <a href="#home" aria-label="Home"><Fragment set:html={home} /><span>Home</span></a>
+      <a href="#work" aria-label="Work"><Fragment set:html={folder} /><span>Work</span></a>
+    </nav>
+
+    <main id="main">
+      <article id="home" class="panel intro">
+        <header>
+          <h1>Halcyon</h1>
+          <p>
+            如果你过得不开心，<br /><br />
+            那不是别人的问题，<br /><br />
+            那是你的问题。
+          </p>
+        </header>
+        <a href="#work" class="portrait" aria-label="查看 Work">
+          <Image
+            src={portrait}
+            alt=""
+            widths={[480, 720, 1080]}
+            sizes="(max-width: 980px) 100vw, 460px"
+            loading="eager"
+          />
+        </a>
+      </article>
+
+      <article id="work" class="panel">
+        <header>
+          <h2>Work</h2>
+        </header>
+        <p>我渴望捕捉我眼前所有的美，经过长期的努力，终于如愿以偿</p>
+        <div class="works">
+          {
+            works.map(({ image, alt }) => (
+              <Image
+                src={image}
+                {alt}
+                widths={[320, 480, 720, 960].filter((width) => width < image.width)}
+                sizes="(max-width: 736px) 100vw, (max-width: 980px) 40vw, 360px"
+              />
+            ))
+          }
+        </div>
+      </article>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import { initPanels } from '../scripts/panels';
+
+  initPanels();
+</script>

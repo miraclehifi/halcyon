@@ -1,0 +1,24 @@
+---
+import { getImage } from 'astro:assets';
+import type { Artwork } from '../data/artworks';
+import ResponsiveImage from './ResponsiveImage.astro';
+
+interface Props {
+  artwork: Artwork;
+  grouped?: boolean;
+}
+
+const { artwork, grouped = false } = Astro.props;
+const { image, alt, span, position } = artwork;
+const full = await getImage({ src: image, width: Math.min(image.width, 1920) });
+---
+
+<a href={full.src} class="image filtered span" style={`--span: ${span}; --position: ${position}`}>
+  <ResponsiveImage
+    {image}
+    {alt}
+    width={span * 10}
+    height={grouped ? 16 : 32}
+    smallHeight={grouped ? 20 : 40}
+  />
+</a>

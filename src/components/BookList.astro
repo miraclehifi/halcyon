@@ -1,0 +1,16 @@
+---
+import { books } from '../data/books';
+---
+
+<ul class="book-list" aria-label="书目">
+  {
+    books.map(({ title, author, intro }) => (
+      <li>
+        <strong>《 {title} 》</strong>
+        <span>
+          {author}：{intro}
+        </span>
+      </li>
+    ))
+  }
+</ul>

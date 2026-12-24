@@ -1,0 +1,19 @@
+---
+import { songIds } from '../data/music';
+---
+
+<ul class="music-grid">
+  {
+    songIds.map((id, index) => (
+      <li>
+        <iframe
+          title={`网易云音乐播放器 ${index + 1}`}
+          width="85"
+          height="85"
+          loading="lazy"
+          src={`https://music.163.com/outchain/player?type=2&id=${id}&auto=0&height=66`}
+        />
+      </li>
+    ))
+  }
+</ul>
