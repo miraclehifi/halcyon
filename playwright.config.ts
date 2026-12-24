@@ -20,5 +20,7 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${port}`,
     port,
     reuseExistingServer: false,
+    // 首次构建要生成全部 WebP，默认的 60 秒在 CI 上不够稳妥
+    timeout: 180_000,
   },
 });

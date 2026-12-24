@@ -17,6 +17,8 @@
 
 首次运行测试前，执行 `npx playwright install chromium` 安装浏览器。
 
+PR 与 `master` 的每次推送都会由 GitHub Actions 运行类型检查和浏览器测试，配置见 `.github/workflows/ci.yml`。
+
 部署到子路径（如 GitHub Pages 的项目站点）时，构建命令加上 `-- --base halcyon`。
 
 Windows 上构建偶尔会报 `EBUSY`（新生成的文件被其他程序短暂占用），重新执行即可。
