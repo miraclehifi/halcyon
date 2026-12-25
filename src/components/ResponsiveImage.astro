@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** 桌面端容器尺寸，单位 rem。 */
+  width: number;
+  height: number;
+  /** 窄屏（≤736px）容器高度，单位 rem。 */
+  smallHeight: number;
+  /** 桌面端显示时的最大放大倍数，用于选取足够清晰的图片。 */
+  zoom?: number;
+  priority?: boolean;
+}
+
+const { image, alt, width, height, smallHeight, zoom = 1, priority = false } = Astro.props;
+
+// 图片以 object-fit: cover 铺满容器，实际渲染宽度取决于较紧的一边。
+const ratio = image.width / image.height;
+const rem = Math.max(width, height * ratio) * zoom;
+
+// 各断点的根字号见 styles/home.css：1vmax / 1.1vmax / 1.5vmax / 12pt。
+const sizes = [
+  `(max-width: 736px) max(100vw, ${Math.ceil(smallHeight * ratio * 16)}px)`,
+  `(max-width: 1280px) ${(rem * 1.5).toFixed(1)}vmax`,
+  `(max-width: 1680px) ${(rem * 1.1).toFixed(1)}vmax`,
+  `${rem.toFixed(1)}vmax`,
+].join(', ');
+
+const widths = [400, 640, 960, 1280, 1600, 2048].filter((candidate) => candidate < image.width);
+if (image.width <= 2048) widths.push(image.width);
+---
+
+<Image
+  src={image}
+  {alt}
+  {widths}
+  {sizes}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+/>

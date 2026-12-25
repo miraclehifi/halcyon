@@ -1,0 +1,26 @@
+---
+import type { GalleryItem } from '../data/artworks';
+import Artwork from './Artwork.astro';
+
+interface Props {
+  items: readonly GalleryItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="gallery">
+  {
+    items.map((item) =>
+      'artworks' in item ? (
+        <div class="group span" style={`--span: ${item.span}`}>
+          {item.artworks.map((artwork) => (
+            <Artwork {artwork} grouped />
+          ))}
+        </div>
+      ) : (
+        <Artwork artwork={item} />
+      ),
+    )
+  }
+</div>
