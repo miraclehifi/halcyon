@@ -41,6 +41,35 @@ export const recordFrames = (page: Page) =>
 export const recordedFrames = (page: Page) =>
   page.evaluate(() => (window as unknown as { frames: Frame[] }).frames);
 
+/**
+ * 按住鼠标快速横向甩动后松手。
+ * 惯性取决于松手前 50 毫秒内的移动，因此为事件指定时间戳，结果不受机器快慢影响。
+ */
+export async function flick(page: Page, from: number, to: number): Promise<void> {
+  const steps = 10;
+  const client = await page.context().newCDPSession(page);
+  let timestamp = Date.now() / 1000;
+  const send = (type: 'mouseMoved' | 'mousePressed' | 'mouseReleased', x: number, held: boolean) => {
+    timestamp += 0.005;
+    return client.send('Input.dispatchMouseEvent', {
+      type,
+      x,
+      y: 450,
+      timestamp,
+      button: held || type === 'mouseReleased' ? 'left' : 'none',
+      buttons: held ? 1 : 0,
+      clickCount: type === 'mouseMoved' ? 0 : 1,
+    });
+  };
+  await send('mouseMoved', from, false);
+  await send('mousePressed', from, true);
+  for (let i = 1; i <= steps; i++) {
+    await send('mouseMoved', from + ((to - from) * i) / steps, true);
+  }
+  await send('mouseReleased', to, false);
+  await client.detach();
+}
+
 /** 等待横向滚动停止，返回最终位置。 */
 export async function settledScrollLeft(page: Page): Promise<number> {
   let previous = Number.NaN;

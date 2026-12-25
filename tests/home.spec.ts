@@ -1,6 +1,7 @@
 import type { Locator } from '@playwright/test';
 import {
   expect,
+  flick,
   maxScrollLeft,
   recordedFrames,
   recordFrames,
@@ -106,10 +107,7 @@ test('B03 缓慢滚动时每次不足一像素也能前进', async ({ page }) =>
 test('B04 拖拽滚动，松手后有惯性且不触发点击', async ({ page }) => {
   await page.locator('#paint').evaluate((el) => window.scrollTo(el.getBoundingClientRect().left, 0));
   const start = await scrollLeft(page);
-  await page.mouse.move(1000, 450);
-  await page.mouse.down();
-  await page.mouse.move(700, 450, { steps: 10 });
-  await page.mouse.up();
+  await flick(page, 1000, 700);
   expect(await settledScrollLeft(page)).toBeGreaterThan(start + 300);
   await expect(page.locator('dialog')).toBeHidden();
 });

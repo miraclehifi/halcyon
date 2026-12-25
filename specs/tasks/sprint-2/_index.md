@@ -11,10 +11,10 @@
 | [keep-focus-visible](keep-focus-visible.md) | 缩放时焦点元素仍可见 | [refine-home-scroll](../../backlog/refine-home-scroll.md) | 表现 | zoom-out-on-scroll | completed |
 | [add-scroll-minimap](add-scroll-minimap.md) | 顶部小地图 | [refine-home-scroll](../../backlog/refine-home-scroll.md) | 表现 | smooth-wheel-and-keyboard | completed |
 | [add-ci-workflow](add-ci-workflow.md) | 推送后自动检查 | [add-ci](../../backlog/add-ci.md) | 工程 | — | in_progress |
-| [keep-subpixel-scroll](keep-subpixel-scroll.md) | 保留不足一像素的滚动量 | [fix-slow-scroll](../../backlog/fix-slow-scroll.md) | 表现 | smooth-wheel-and-keyboard | in_progress |
+| [keep-subpixel-scroll](keep-subpixel-scroll.md) | 保留不足一像素的滚动量 | [fix-slow-scroll](../../backlog/fix-slow-scroll.md) | 表现 | smooth-wheel-and-keyboard | completed |
 
 ## DoD
 
-- [x] 所有任务状态为完成
+- [ ] 所有任务状态为完成
 - [x] 类型检查、构建与全部测试通过
 - [x] 源文档已反哺更新
