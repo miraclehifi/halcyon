@@ -1,0 +1,10 @@
+.claude/rules/sdd/
+
+# Astro
+node_modules/
+dist/
+.astro/
+
+# Playwright
+test-results/
+playwright-report/

@@ -1,0 +1,174 @@
+---
+import '@fontsource/source-sans-pro/300.css';
+import '@fontsource/source-sans-pro/400.css';
+import '../styles/home.css';
+import angleRight from '../assets/icons/angle-right.svg?raw';
+import bannerImage from '../assets/home/pic01.jpg';
+import introImage from '../assets/home/pic02.jpg';
+import literatureImage from '../assets/home/pic03.jpg';
+import BookList from '../components/BookList.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import MusicGrid from '../components/MusicGrid.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import SiteLinks from '../components/SiteLinks.astro';
+import { paintings, photos } from '../data/artworks';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Halcyon" description="Halcyon 的个人网站：音乐、绘画、摄影与文学。">
+  <div id="page-wrapper">
+    <main id="wrapper">
+      <section id="meet" class="panel banner">
+        <div class="content color0 span" style="--span: 3.75">
+          <h1 class="major">Hello, my name<br /> is Halcyon</h1>
+          <p class="fangsong">
+            这是 <strong>Halcyon</strong>，<br />
+            或许只是一项作业。<br />
+            它基于 <a href="https://astro.build/">Astro</a> 与 <a
+              href="https://www.typescriptlang.org/">TypeScript</a
+            >。<br />
+            版式改自 <a href="https://html5up.net/">HTML5 UP</a> 的 Ethereal 与 Astral。<br />
+            没有后台，也没有表单。
+          </p>
+          <a href="#first" class="next-button" aria-label="Next" set:html={angleRight} />
+        </div>
+        <div class="image filtered span" style="--span: 1.75; --position: 25% 25%">
+          <ResponsiveImage
+            image={bannerImage}
+            alt=""
+            width={17.5}
+            height={32}
+            smallHeight={18}
+            zoom={1.4}
+            priority
+          />
+        </div>
+      </section>
+
+      <section id="first" class="panel spotlight medium right">
+        <div class="content span" style="--span: 7">
+          <h2 class="major fangsong">
+            这是一个有关于<br />音乐 & 绘画&nbsp;&&nbsp;摄影 & 文学的网站
+          </h2>
+          <br />
+          <p class="fangsong">
+            不要虚掷你的黄金时代，<br />
+            不要去倾听枯燥乏味的东西，<br />
+            不要设法挽留无望的失败，<br />
+            不要把你的生命献给无知、平庸和低俗。<br /><br />
+            —— <a
+              href="https://baike.baidu.com/item/%E5%A5%A5%E6%96%AF%E5%8D%A1%C2%B7%E7%8E%8B%E5%B0%94%E5%BE%B7/1117"
+              >奥斯卡·王尔德</a
+            >
+          </p>
+        </div>
+        <div class="image filtered tinted" style="--position: top left">
+          <ResponsiveImage
+            image={introImage}
+            alt=""
+            width={50}
+            height={32}
+            smallHeight={30}
+            priority
+          />
+        </div>
+      </section>
+
+      <section id="music" class="panel color1">
+        <div class="intro joined">
+          <h2 class="major fangsong">Some Cloud Music</h2>
+          <br />
+          <p class="fangsong">
+            音乐就是记忆。<br />
+            右侧使用了网易云音乐的 iframe 插件（为了满足使用框架的要求）。<br />
+            如若加载出现问题，请连接网络，并刷新。
+          </p>
+        </div>
+        <div class="inner">
+          <MusicGrid />
+        </div>
+      </section>
+
+      <section id="left" class="panel spotlight large left">
+        <div class="content fangsong span" style="--span: 5">
+          <h2 class="major">literature</h2>
+          <p>
+            《际遇》<br /><br />
+            在馥郁的季节；因花落；因寂寞。<br /><br />
+            因你的回眸；而使我含泪唱出的。<br /><br />
+            不过是；一首无调的歌。<br /><br />
+            却在突然之间；<br /><br />
+            因幕起；因灯亮；因众人的鼓掌。<br /><br />
+            才发现；我的歌；<br /><br />
+            竟是这一剧中的辉煌。 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ——————席慕蓉
+          </p>
+        </div>
+        <div class="image filtered tinted" style="--position: top right">
+          <ResponsiveImage image={literatureImage} alt="" width={65} height={32} smallHeight={30} />
+        </div>
+      </section>
+
+      <section id="paint" class="panel">
+        <div class="intro color2">
+          <h2 class="major fangsong">绘画作品墙</h2>
+          <br />
+          <p class="fangsong">
+            指尖的笔触缓缓地盛开，在视野中凝固。<br />
+            清澈的风在眼神中歌唱，在迷幻的惆怅之中分裂。<br />
+            几多汹涌的思绪，瞬间化成了纸上的传奇。<br />
+            曾经出现在记忆中的景象，是绚烂的空气，游走在心间。<br />
+            慢慢地，初具规模。<br />
+            谁的影子，还在梦里徘徊，终于定格了。
+          </p>
+        </div>
+        <Gallery items={paintings} />
+      </section>
+
+      <section id="photograph" class="panel">
+        <div class="intro color2">
+          <h2 class="major fangsong">摄影作品墙</h2>
+          <br />
+          <p class="fangsong">
+            相机是时间的停格器，<br />
+            摄影是抓住流逝的时间里每个值得回忆的瞬间，<br />
+            好照片是若干年后你看到这张照片会微笑的。
+          </p>
+        </div>
+        <Gallery items={photos} />
+      </section>
+
+      <section id="novel" class="panel color4-alt">
+        <div class="intro color4">
+          <h2 class="major fangsong">Novel</h2>
+          <p class="fangsong">
+            我们都想活成自己想要成为的人，但我们终究要被现实扼住咽喉，抑或是因为能力不足而被我们热爱的东西拒之门外。<br
+            />
+            然后默默被命运推搡着前行，就像一根粉笔在黑板上毫无意义地来回摩擦，消磨殆尽 。<br />
+            等到自己期望的时候，才发现自己从没有活过。<br />
+            但是我记的有一首歌里这样唱过：<br />
+            反正生命只是借来之物<br />
+            干脆就让我厚颜无耻地榨干一切再归还<br />
+            我背向径自走过<br />
+            向天挣命 绝不俯首
+          </p>
+        </div>
+        <div class="inner columns fangsong">
+          <div class="span" style="--span: 3.25">
+            <BookList />
+          </div>
+          <div class="span" style="--span: 1.5">
+            <SiteLinks />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Lightbox />
+</Base>
+
+<script>
+  import { initSideScroll } from '../scripts/side-scroll';
+
+  initSideScroll();
+</script>

@@ -1,0 +1,27 @@
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2 {
+    font: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  iframe {
+    border: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+}

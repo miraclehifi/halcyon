@@ -1,0 +1,55 @@
+feature: F-001
+name: "站点现代化重构"
+status: in_progress
+lifecycle: active
+created: 2026-12-24
+updated: 2026-12-25
+
+phases:
+  feature_overview: done
+  story_grouping: done
+  user_stories: done
+  behaviors: done
+  acceptance_tests: done
+  ui_design: done          # 以旧站为视觉基准
+  architecture: done
+  domain_design: done      # 已评估：无业务实体，不建 Domain
+  task_planning: done
+  implementation: done
+  code_review: done         # AI 独立审查
+  validation: done
+
+current_phase: validation
+
+approvals:                 # 用户选择"规格从简，中间不逐阶段确认"
+  requirements: true
+  ui_design: true
+  design: true
+  tasks: true
+  release: false
+
+sprint: sprint-2
+current_task: add-ci-workflow
+progress:
+  total_tasks: 20
+  completed_tasks: 19
+
+team_mode: false
+blockers: []
+
+history:
+  - timestamp: "2026-12-24T00:00:00Z"
+    action: created
+    notes: "范围、技术栈、外观、注册与小说的处理方式由用户确认"
+  - timestamp: "2026-12-24T09:00:00Z"
+    action: validated
+    notes: "类型检查与 21 个用例通过；新旧站外观对照通过；尚未提交与发布"
+  - timestamp: "2026-12-24T10:00:00Z"
+    action: scope_extended
+    notes: "用户要求首页滚动效果参考 rauno.me；按 SDD-Lite 增补 B15–B18 与 Sprint 2，无新 Domain、无架构变更"
+  - timestamp: "2026-12-24T10:30:00Z"
+    action: validated
+    notes: "Sprint 2：类型检查与 31 个用例通过；审查发现的问题已修复；尚未提交与发布"
+  - timestamp: "2026-12-25T10:00:00Z"
+    action: scope_extended
+    notes: "合并前增加 CI，并修复缓慢滚动时停住的缺陷；首次 CI 通过，重复运行的稳定性待确认"
