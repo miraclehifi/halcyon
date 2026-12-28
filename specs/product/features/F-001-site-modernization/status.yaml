@@ -3,7 +3,7 @@ name: "站点现代化重构"
 status: in_progress
 lifecycle: active
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-28
 
 phases:
   feature_overview: done
@@ -29,10 +29,10 @@ approvals:                 # 用户选择"规格从简，中间不逐阶段确�
   release: false
 
 sprint: sprint-2
-current_task: add-ci-workflow
+current_task: null
 progress:
   total_tasks: 20
-  completed_tasks: 19
+  completed_tasks: 20
 
 team_mode: false
 blockers: []
@@ -53,3 +53,6 @@ history:
   - timestamp: "2026-12-25T10:00:00Z"
     action: scope_extended
     notes: "合并前增加 CI，并修复缓慢滚动时停住的缺陷；首次 CI 通过，重复运行的稳定性待确认"
+  - timestamp: "2026-12-28T07:10:00Z"
+    action: merged
+    notes: "PR #1 合并到 master，CI 通过；Sprint 1、Sprint 2 关闭；网站尚未发布"

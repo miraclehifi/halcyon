@@ -1,7 +1,7 @@
 # 推送后自动检查
 
 **Sprint**: Sprint 2
-**状态**: in_progress
+**状态**: completed
 
 - **改动范围**: `.github/workflows/ci.yml`、`playwright.config.ts`（CI 并发数）、拖拽惯性用例的事件时间
 - **依赖**: 无
@@ -10,5 +10,5 @@
 
 ## DoD
 
-- [ ] PR 上的检查在 Linux 环境通过，重复运行结果一致
+- [x] 检查在 Linux 环境通过，重复运行结果一致（最终代码在 PR 与 `master` 上各一次）
 - [x] 本机已有用例无回归
