@@ -8,10 +8,10 @@ on:
 permissions:
   contents: read
 
-# 同一分支有新提交时，取消还在跑的旧检查
+# PR 有新提交时取消旧检查；master 依次运行，避免打断正在进行的发布
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -45,3 +45,25 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+      # 发布的就是刚通过测试的 dist/，不再另外构建
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: dist/
+
+  deploy:
+    name: 发布到 GitHub Pages
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

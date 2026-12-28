@@ -14,7 +14,16 @@ test('T15 构建产物不含旧依赖与小说文件', () => {
   expect(text).not.toContain('localStorage');
 });
 
-for (const path of ['/', '/user.html', '/user.html#work']) {
+test('T25 发布的页面带有模板的署名与许可链接', () => {
+  const pages = { 'index.html': 'Ethereal', 'user.html': 'Astral' };
+  for (const [file, template] of Object.entries(pages)) {
+    const html = readFileSync(`dist/${file}`, 'utf8');
+    expect(html).toContain(`${template} by HTML5 UP`);
+    expect(html).toContain('https://creativecommons.org/licenses/by/3.0/');
+  }
+});
+
+for (const path of ['./', 'user.html', 'user.html#work']) {
   test(`T15 ${path} 没有失败的本站请求或脚本错误`, async ({ page }) => {
     const problems: string[] = [];
     page.on('response', (response) => {
@@ -29,5 +38,30 @@ for (const path of ['/', '/user.html', '/user.html#work']) {
         .toBeGreaterThan(0);
     }
     expect(problems).toEqual([]);
+  });
+}
+
+for (const path of ['./', 'user.html']) {
+  test(`T24 ${path} 的本站地址都在 /halcyon/ 下且可访问`, async ({ page, request }) => {
+    await page.goto(path);
+    const urls = await page.evaluate(() => {
+      const found = [...document.querySelectorAll('[href], [src], [srcset]')].flatMap((el) => [
+        el.getAttribute('href'),
+        el.getAttribute('src'),
+        ...(el.getAttribute('srcset') ?? '').split(',').map((item) => item.trim().split(' ')[0]),
+      ]);
+      return found
+        .filter((url) => url)
+        .map((url) => new URL(url!, document.baseURI))
+        .filter((url) => url.origin === window.location.origin)
+        .map((url) => url.origin + url.pathname);
+    });
+    const unique = [...new Set(urls)];
+    expect(unique.length).toBeGreaterThan(1);
+    expect(unique.filter((url) => !new URL(url).pathname.startsWith('/halcyon/'))).toEqual([]);
+    const statuses = await Promise.all(
+      unique.map(async (url) => `${(await request.get(url)).status()} ${url}`),
+    );
+    expect(statuses.filter((status) => !status.startsWith('200 '))).toEqual([]);
   });
 }

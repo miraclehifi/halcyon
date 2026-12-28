@@ -12,7 +12,7 @@ import {
 } from './fixtures';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('B01 首页依次展示 7 个面板且没有表单', async ({ page }) => {

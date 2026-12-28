@@ -10,6 +10,7 @@
 | 图片 | `astro:assets` | 构建时生成多尺寸 WebP |
 | 图标 / 字体 | Font Awesome SVG 内联、Fontsource | 不再请求外部 CDN |
 | 测试 | Playwright | 行为都发生在浏览器中 |
+| 托管 | GitHub Pages，`base` 为 `/halcyon` | 项目站点位于子路径下，本站链接不能写死为以 `/` 开头 |
 | Node | ≥ 22.23.4（见 `.node-version`） | Astro 7 的最低要求 |
 
 ## 结构

@@ -11,7 +11,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: `http://localhost:${port}`,
+    baseURL: `http://localhost:${port}/halcyon/`,
     viewport: { width: 1440, height: 900 },
     screenshot: 'only-on-failure',
   },

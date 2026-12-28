@@ -2,9 +2,12 @@
 interface Props {
   title: string;
   description: string;
+  /** 版式所改自的 HTML5 UP 模板；许可要求发布的页面带有署名与许可链接。 */
+  template: 'Ethereal' | 'Astral';
 }
 
-const { title, description } = Astro.props;
+const { title, description, template } = Astro.props;
+const credit = `版式改自 ${template} by HTML5 UP（https://html5up.net），有改动。CC BY 3.0: https://creativecommons.org/licenses/by/3.0/`;
 ---
 
 <!doctype html>
@@ -15,6 +18,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="template" content={credit} />
   </head>
   <body>
     <slot />

@@ -28,14 +28,17 @@ approvals:                 # 用户选择"规格从简，中间不逐阶段确�
   tasks: true
   release: false
 
-sprint: sprint-2
-current_task: null
+sprint: sprint-3
+current_task: deploy-from-ci
 progress:
-  total_tasks: 20
-  completed_tasks: 20
+  total_tasks: 23
+  completed_tasks: 22
 
 team_mode: false
-blockers: []
+blockers:
+  - description: "发布前确认作品图片与诗歌的来源、署名方式"
+    category: needs-decision
+    since: 2026-12-28
 
 history:
   - timestamp: "2026-12-24T00:00:00Z"

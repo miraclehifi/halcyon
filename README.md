@@ -1,6 +1,8 @@
 # Halcyon
 
-个人网站：音乐、绘画、摄影与文学。使用 [Astro](https://astro.build/) 与 TypeScript 构建，输出纯静态文件。
+个人网站：音乐、绘画、摄影与文学。访问地址：<https://miraclehifi.github.io/halcyon/>。
+
+使用 [Astro](https://astro.build/) 与 TypeScript 构建，输出纯静态文件。
 
 ## 开发
 
@@ -17,11 +19,13 @@
 
 首次运行测试前，执行 `npx playwright install chromium` 安装浏览器。
 
-PR 与 `master` 的每次推送都会由 GitHub Actions 运行类型检查和浏览器测试，配置见 `.github/workflows/ci.yml`。
-
-部署到子路径（如 GitHub Pages 的项目站点）时，构建命令加上 `-- --base halcyon`。
+开发服务器与预览的地址都带有 `/halcyon/` 路径，与线上一致；换用其他地址时修改 `astro.config.ts` 的 `base`，以及 `playwright.config.ts` 与 `tests/` 中的路径。
 
 Windows 上构建偶尔会报 `EBUSY`（新生成的文件被其他程序短暂占用），重新执行即可。
+
+## 发布
+
+PR 与 `master` 的每次推送都会由 GitHub Actions 运行类型检查和浏览器测试；`master` 上全部通过后，自动把构建结果发布到 GitHub Pages。配置见 `.github/workflows/ci.yml`。
 
 ## 修改内容
 

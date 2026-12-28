@@ -1,7 +1,7 @@
 import { expect, scrollLeft, test } from './fixtures';
 
 test('B09 点击作品显示大图', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('link', { name: '樱花枝' }).click();
   const image = page.getByRole('dialog').getByRole('img');
   await expect(image).toBeVisible();
@@ -12,7 +12,7 @@ test('B09 点击作品显示大图', async ({ page }) => {
 });
 
 test('B10 Esc 或点击关闭弹层，焦点回到作品', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const artwork = page.getByRole('link', { name: '樱花枝' });
   const dialog = page.locator('dialog');
 
@@ -35,7 +35,7 @@ test.describe('未启用 JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('B11 作品链接直接指向图片', async ({ page, request }) => {
-    await page.goto('/');
+    await page.goto('./');
     const links = await page.locator('.gallery a').all();
     expect(links).toHaveLength(18);
     for (const link of links) {
