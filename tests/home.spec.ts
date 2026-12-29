@@ -160,7 +160,6 @@ test('B07 窄屏改为纵向排列且无横向溢出', async ({ page }) => {
   expect(new Set(tops).size).toBe(7);
   expect(await maxScrollLeft(page)).toBe(0);
   expect(await zoom(page)).toBe(1);
-  await expect(page.locator('.minimap')).toBeHidden();
 
   await page.mouse.move(195, 400);
   await page.mouse.wheel(0, 600);
@@ -212,39 +211,6 @@ test('B16 滑行途中按 Tab，滑行让位于焦点', async ({ page }) => {
   await page.keyboard.press('Tab');
   await settledScrollLeft(page);
   expect(await isFocusVisible(links.nth(6))).toBe(true);
-});
-
-test('B17 小地图标出视口位置', async ({ page }) => {
-  const gaps = () =>
-    page.locator('.minimap').evaluate((map) => {
-      const outer = map.getBoundingClientRect();
-      const inner = map.querySelector('.view')!.getBoundingClientRect();
-      return { left: inner.left - outer.left, right: outer.right - inner.right };
-    });
-  let { left, right } = await gaps();
-  expect(left).toBeCloseTo(0, 0);
-  expect(right).toBeGreaterThan(100);
-
-  await page.keyboard.press('End');
-  await expect.poll(() => scrollLeft(page)).toBe(await maxScrollLeft(page));
-  ({ left, right } = await gaps());
-  expect(left).toBeGreaterThan(100);
-  expect(right).toBeCloseTo(0, 0);
-});
-
-test('B17 小地图不遮挡内容，放不下时隐藏', async ({ page }) => {
-  for (const [width, height, visible] of [
-    [1280, 720, true],
-    [1280, 633, false],
-    [1440, 600, false],
-  ] as const) {
-    await page.setViewportSize({ width, height });
-    await expect(page.locator('.minimap')).toBeVisible({ visible });
-    if (!visible) continue;
-    const map = (await page.locator('.minimap').boundingBox())!;
-    const content = (await page.locator('#wrapper').boundingBox())!;
-    expect(map.y + map.height).toBeLessThan(content.y);
-  }
 });
 
 test('B18 减少动态效果时直接到达，没有滑行与缩放', async ({ page }) => {

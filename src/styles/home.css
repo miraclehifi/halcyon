@@ -188,44 +188,6 @@ body {
   }
 }
 
-/* 小地图：刻度代表整个页面，方框代表视口（--start、--size 为占页面宽度的比例） */
-
-.minimap {
-  position: fixed;
-  top: calc(4.5vh - 0.5rem);
-  left: calc(50% - 6rem);
-  display: flex;
-  justify-content: space-between;
-  width: 12rem;
-  height: 1rem;
-  color: rgb(from var(--bg) r g b / 0.55);
-  pointer-events: none;
-
-  /* 用边框画线：边框总是对齐到整数个设备像素，各刻度粗细一致 */
-  > i {
-    border-left: 1px solid;
-
-    &[hidden] {
-      display: block;
-      visibility: hidden;
-    }
-  }
-
-  > .view {
-    position: absolute;
-    inset-block: 0;
-    left: calc(var(--start) * 100%);
-    width: calc(var(--size) * 100%);
-    border: 1px solid;
-  }
-
-  /* 窄屏为纵向滚动；过扁的窗口上方没有空位，≤1280px 时根字号更大，更早放不下 */
-  @media (width <= 736px) or (min-aspect-ratio: 16/7) or
-    ((width <= 1280px) and (min-aspect-ratio: 9/5)) {
-    display: none;
-  }
-}
-
 /* 文字 */
 
 .fangsong {

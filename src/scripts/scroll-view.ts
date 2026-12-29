@@ -1,6 +1,6 @@
 /**
  * 首页滚动视图，效果参考 rauno.me：
- * 起点处内容放大，离开起点时逐渐拉远到原尺寸；顶部小地图标出视口位置。
+ * 起点处内容放大，离开起点时逐渐拉远到原尺寸。
  */
 
 import { isNative, reducedMotion } from './scroll-mode';
@@ -13,9 +13,6 @@ const ZOOM_HEIGHT = 0.82;
 const ZOOM_DISTANCE = 0.6;
 /** 缩放中心从内容左缘移到视口中心所需的滚动距离，以视口宽度计。 */
 const CENTER_DISTANCE = 0.3;
-const MINIMAP_TICKS = 21;
-/** 方框两侧隐去刻度的范围，占小地图宽度的比例。 */
-const MINIMAP_GAP = 0.02;
 
 let render = () => {};
 
@@ -27,18 +24,6 @@ export function renderScrollView(): void {
 function smoothstep(value: number): number {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);
-}
-
-function createMinimap(): HTMLElement {
-  const minimap = document.createElement('div');
-  minimap.className = 'minimap';
-  minimap.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < MINIMAP_TICKS; i++) minimap.append(document.createElement('i'));
-  const view = document.createElement('div');
-  view.className = 'view';
-  minimap.append(view);
-  document.body.append(minimap);
-  return minimap;
 }
 
 /**
@@ -75,25 +60,9 @@ function renderZoom(wrapper: HTMLElement, panels: HTMLElement[]): void {
   compensate(wrapper, panels, scale, origin);
 }
 
-function renderMinimap(minimap: HTMLElement): void {
-  const { scrollWidth } = document.documentElement;
-  const start = window.scrollX / scrollWidth;
-  const size = window.innerWidth / scrollWidth;
-  minimap.style.setProperty('--start', String(start));
-  minimap.style.setProperty('--size', String(size));
-  minimap.querySelectorAll('i').forEach((tick, index) => {
-    const position = index / (MINIMAP_TICKS - 1);
-    tick.hidden = position > start - MINIMAP_GAP && position < start + size + MINIMAP_GAP;
-  });
-}
-
 export function initScrollView(wrapper: HTMLElement): void {
   const panels = [...wrapper.querySelectorAll<HTMLElement>('.panel')];
-  const minimap = createMinimap();
-  render = () => {
-    renderZoom(wrapper, panels);
-    renderMinimap(minimap);
-  };
+  render = () => renderZoom(wrapper, panels);
   render();
   window.addEventListener('scroll', render, { passive: true });
   window.addEventListener('resize', render);
