@@ -1,7 +1,7 @@
 # 手机上的音乐播放器通过 HTTPS 加载
 
 **Sprint**: Sprint 3
-**状态**: in_progress
+**状态**: completed
 
 - **改动范围**: `src/layouts/Base.astro`
 - **依赖**: [deploy-from-ci](deploy-from-ci.md)
@@ -10,5 +10,5 @@
 
 ## DoD
 
-- [ ] T26 通过，已有用例无回归
-- [ ] 线上以手机尺寸访问时 9 个播放器都能显示
+- [x] T26 通过，已有用例无回归
+- [x] 线上以手机尺寸访问时 9 个播放器都能显示

@@ -1,7 +1,7 @@
 # 检查通过后自动发布
 
 **Sprint**: Sprint 3
-**状态**: in_progress
+**状态**: completed
 
 - **改动范围**: `.github/workflows/ci.yml`、仓库的 Pages 设置（来源为 GitHub Actions）
 - **依赖**: [serve-under-base-path](serve-under-base-path.md)
@@ -10,5 +10,5 @@
 
 ## DoD
 
-- [ ] `master` 推送后自动发布成功
-- [ ] 线上两个页面的本站资源全部可访问，无脚本错误
+- [x] `master` 推送后自动发布成功
+- [x] 线上两个页面的本站资源全部可访问，无脚本错误
