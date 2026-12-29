@@ -9,6 +9,7 @@
 | [serve-under-base-path](serve-under-base-path.md) | 站点位于 `/halcyon/` 下 | [publish-to-pages](../../backlog/publish-to-pages.md) | 工程 | — | completed |
 | [keep-template-license](keep-template-license.md) | 保留模板许可声明 | [publish-to-pages](../../backlog/publish-to-pages.md) | 工程 | — | completed |
 | [deploy-from-ci](deploy-from-ci.md) | 检查通过后自动发布 | [publish-to-pages](../../backlog/publish-to-pages.md) | 工程 | serve-under-base-path | in_progress |
+| [load-player-over-https](load-player-over-https.md) | 手机播放器通过 HTTPS 加载 | [publish-to-pages](../../backlog/publish-to-pages.md) | 工程 | deploy-from-ci | in_progress |
 
 ## DoD
 

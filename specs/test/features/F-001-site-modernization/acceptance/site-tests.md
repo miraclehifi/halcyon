@@ -29,3 +29,4 @@
 | T23 | B03 | 40 次 0.3px 的滚轮，每次等滑行结束 | 共前进 12px |
 | T24 | [publish-to-pages](../../../../backlog/publish-to-pages.md) | 收集首页与个人页的全部本站地址 | 都在 `/halcyon/` 下且返回 200 |
 | T25 | [publish-to-pages](../../../../backlog/publish-to-pages.md) | 检查构建后的两个页面 | 带有 Ethereal、Astral 的署名与 CC BY 3.0 链接 |
+| T26 | [publish-to-pages](../../../../backlog/publish-to-pages.md) | 在首页内嵌一个 `http://` 站外页面 | 浏览器改用 `https://` 请求 |

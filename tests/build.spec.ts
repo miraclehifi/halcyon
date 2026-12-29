@@ -65,3 +65,14 @@ for (const path of ['./', 'user.html']) {
     expect(statuses.filter((status) => !status.startsWith('200 '))).toEqual([]);
   });
 }
+
+test('T26 页面内嵌的 http 站外内容改用 https 加载', async ({ page }) => {
+  await page.goto('./');
+  const request = page.waitForRequest((candidate) => candidate.url().includes('player.test'));
+  await page.evaluate(() => {
+    const frame = document.createElement('iframe');
+    frame.src = 'http://player.test/';
+    document.body.append(frame);
+  });
+  expect((await request).url()).toBe('https://player.test/');
+});

@@ -14,6 +14,13 @@ const credit = `版式改自 ${template} by HTML5 UP（https://html5up.net），
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    {
+      // 网易云对手机访问会跳转到 http 地址，不升级就会被 HTTPS 页面拦截。
+      // 仅用于构建结果，以便开发服务器仍能用局域网 HTTP 地址访问。
+      import.meta.env.PROD && (
+        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
