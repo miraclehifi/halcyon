@@ -68,3 +68,6 @@ history:
   - timestamp: "2026-12-29T02:10:00Z"
     action: scope_changed
     notes: "用户要求去掉首页顶部小地图；按 SDD-Lite 撤下 B17，增加 Sprint 4"
+  - timestamp: "2026-12-29T03:00:00Z"
+    action: released
+    notes: "去掉小地图的版本已发布，34 个用例与线上检查通过；用户确认关闭 Sprint 4"
